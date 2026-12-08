@@ -5,6 +5,8 @@
 const IMG = 'img/';
 
 const PROJETOS = [
+  { slug: 'casa-entardecer', nome: 'Casa Entardecer', tipo: 'Arquitetura e Interiores', uso: 'Residencial', ano: '2026', fotos: 10, foco: '50% 55%',
+    texto: 'Volumes claros, madeira e pedra do lado de fora. Por dentro, pé-direito duplo, tons suaves e ambientes que se abrem para o jardim e para a piscina.' },
   { slug: 'casa-ripada', nome: 'Casa Ripada', tipo: 'Arquitetura', uso: 'Residencial', ano: '2025', fotos: 3, foco: '50% 58%',
     texto: 'Uma fachada de madeira que se revela aos poucos. O ripado filtra a luz e guarda a privacidade da casa, e a pérgola desenha sombra sobre a chegada.' },
   { slug: 'apartamento-nogueira', nome: 'Apartamento Nogueira', tipo: 'Interiores', uso: 'Residencial', ano: '2025', fotos: 14, foco: '50% 58%',

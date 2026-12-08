@@ -61,7 +61,7 @@ a{color:inherit;text-decoration:none}
 /* sobre */
 .sobre{display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;align-items:center;padding:clamp(110px,18vh,210px) var(--margem) 0}
 .sobre-foto{grid-column:1 / 6}
-.sobre-foto img{aspect-ratio:4/5;object-fit:cover;object-position:50% 25%}
+.sobre-foto img{aspect-ratio:2/3;object-fit:cover;object-position:50% 50%}
 .sobre-texto{grid-column:7 / 12}
 .sobre-texto .rotulo{margin-bottom:28px}
 .sobre-texto .destaque{font-size:clamp(24px,2.3vw,34px);line-height:1.35;color:var(--tinta);margin-bottom:1.3em}
