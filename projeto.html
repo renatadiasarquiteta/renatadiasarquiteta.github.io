@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projeto · Renata Dias</title>
+<meta name="theme-color" content="#1C1713">
+<link rel="icon" href="img/simbolo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<header class="topo">
+  <a class="marca" href="index.html" aria-label="Renata Dias, início"><span id="simbolo-topo"></span><span>RENATA DIAS</span></a>
+  <nav>
+    <a href="index.html#projetos">Projetos</a>
+    <a href="index.html#sobre">Sobre</a>
+    <a href="index.html#contato">Contato</a>
+  </nav>
+</header>
+
+<main>
+  <div class="capa-projeto" id="capa">
+    <img id="capa-img" src="" alt="">
+    <div class="abertura-texto">
+      <div>
+        <p class="rotulo" id="capa-rotulo"></p>
+        <h1 id="capa-nome"></h1>
+      </div>
+      <div class="legenda"><span class="n" id="capa-n"></span></div>
+    </div>
+  </div>
+
+  <div class="ficha">
+    <dl class="surge" id="ficha-dados"></dl>
+    <p class="surge" id="ficha-texto"></p>
+  </div>
+
+  <div class="galeria" id="galeria"></div>
+
+  <div class="proximo">
+    <span class="rotulo">Próximo projeto</span>
+    <ul class="faixas" id="proximo"></ul>
+  </div>
+</main>
+
+<footer>
+  <span>© 2026 Renata Dias Arquitetura e Interiores</span>
+  <a href="index.html#contato">Fale comigo</a>
+</footer>
+
+<script src="projetos.js"></script>
+<script>
+  document.getElementById('simbolo-topo').outerHTML = SIMBOLO;
+
+  const slug = new URLSearchParams(location.search).get('p');
+  const i = Math.max(0, PROJETOS.findIndex(p => p.slug === slug));
+  const p = PROJETOS[i];
+  const dois = n => String(n).padStart(2, '0');
+
+  document.title = `${p.nome} · Renata Dias`;
+  const capa = document.getElementById('capa-img');
+  capa.src = foto(p, 1); capa.alt = p.nome; capa.style.objectPosition = p.foco;
+  document.getElementById('capa-rotulo').textContent = `${p.tipo} · ${p.uso} · ${p.ano}`;
+  document.getElementById('capa-nome').textContent = p.nome;
+  document.getElementById('capa-n').textContent = `${dois(i + 1)} / ${dois(PROJETOS.length)}`;
+  requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById('capa').classList.add('pronta')));
+
+  document.getElementById('ficha-dados').innerHTML =
+    `<dt class="rotulo">Projeto</dt><dd>${p.tipo}</dd><dt class="rotulo">Uso</dt><dd>${p.uso}</dd><dt class="rotulo">Ano</dt><dd>${p.ano}</dd>`;
+  document.getElementById('ficha-texto').textContent = p.texto;
+
+  /* galeria: alterna imagem cheia, par e imagens recuadas */
+  const resto = []; for (let n = 2; n <= p.fotos; n++) resto.push(n);
+  const ritmo = ['cheia', 'par', 'rec'];
+  let html = '', k = 0, lado = 0;
+  const fig = (n, cls) => `<figure class="${cls} surge"><img src="${foto(p, n)}" alt="${p.nome}, imagem ${n}" loading="lazy"></figure>`;
+  while (resto.length) {
+    const vez = ritmo[k++ % ritmo.length];
+    if (vez === 'cheia') html += fig(resto.shift(), 'cheia');
+    else if (vez === 'par' && resto.length >= 2) html += fig(resto.shift(), 'par-a') + fig(resto.shift(), 'par-b');
+    else html += fig(resto.shift(), lado++ % 2 ? 'rec-dir' : 'rec-esq');
+  }
+  document.getElementById('galeria').innerHTML = html;
+
+  const q = PROJETOS[(i + 1) % PROJETOS.length];
+  document.getElementById('proximo').innerHTML = `
+    <li class="faixa"><a href="${linkProjeto(q)}">
+      <img src="${foto(q, 1)}" alt="${q.nome}" style="object-position:${q.foco}" loading="lazy">
+      <div class="info"><span class="n">${dois((i + 1) % PROJETOS.length + 1)}</span><h3>${q.nome}</h3><span class="cat">${q.tipo} · ${q.uso}<i class="seta"></i></span></div>
+    </a></li>`;
+
+  topoFixo(document.getElementById('capa'));
+  surgir();
+  faixasVivas();
+</script>
+</body>
+</html>
