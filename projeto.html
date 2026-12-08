@@ -71,19 +71,31 @@
   requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById('capa').classList.add('pronta')));
 
   document.getElementById('ficha-dados').innerHTML =
-    `<dt class="rotulo">Projeto</dt><dd>${p.tipo}</dd><dt class="rotulo">Uso</dt><dd>${p.uso}</dd><dt class="rotulo">Ano</dt><dd>${p.ano}</dd>`;
+    `<dt class="rotulo">Projeto</dt><dd>${p.tipo}</dd><dt class="rotulo">Uso</dt><dd>${p.uso}</dd><dt class="rotulo">Ano</dt><dd>${p.ano}</dd>` +
+    (p.coautoria ? `<dt class="rotulo">Coautoria</dt><dd>${p.coautoria}</dd>` : '') +
+    `<dt class="rotulo">Imagens</dt><dd>${p.real ? 'Obra concluída' : 'Imagens 3D'}${p.credito ? '<br>' + p.credito : ''}</dd>`;
   document.getElementById('ficha-texto').textContent = p.texto;
 
-  /* galeria: alterna imagem cheia, par e imagens recuadas */
+  /* galeria: fotos deitadas alternam imagem cheia, par e recuadas; fotos em pé alternam par, centro e trio */
   const resto = []; for (let n = 2; n <= p.fotos; n++) resto.push(n);
-  const ritmo = ['cheia', 'par', 'rec'];
   let html = '', k = 0, lado = 0;
   const fig = (n, cls) => `<figure class="${cls} surge"><img src="${foto(p, n)}" alt="${p.nome}, imagem ${n}" loading="lazy"></figure>`;
-  while (resto.length) {
-    const vez = ritmo[k++ % ritmo.length];
-    if (vez === 'cheia') html += fig(resto.shift(), 'cheia');
-    else if (vez === 'par' && resto.length >= 2) html += fig(resto.shift(), 'par-a') + fig(resto.shift(), 'par-b');
-    else html += fig(resto.shift(), lado++ % 2 ? 'rec-dir' : 'rec-esq');
+  if (p.vertical) {
+    const ritmo = ['par', 'centro', 'trio'];
+    while (resto.length) {
+      const vez = ritmo[k++ % ritmo.length];
+      if (vez === 'trio' && resto.length >= 3) html += fig(resto.shift(), 'v-t1') + fig(resto.shift(), 'v-t2') + fig(resto.shift(), 'v-t3');
+      else if (vez !== 'centro' && resto.length >= 2) html += fig(resto.shift(), 'v-a') + fig(resto.shift(), 'v-b');
+      else html += fig(resto.shift(), 'v-centro');
+    }
+  } else {
+    const ritmo = ['cheia', 'par', 'rec'];
+    while (resto.length) {
+      const vez = ritmo[k++ % ritmo.length];
+      if (vez === 'cheia') html += fig(resto.shift(), 'cheia');
+      else if (vez === 'par' && resto.length >= 2) html += fig(resto.shift(), 'par-a') + fig(resto.shift(), 'par-b');
+      else html += fig(resto.shift(), lado++ % 2 ? 'rec-dir' : 'rec-esq');
+    }
   }
   document.getElementById('galeria').innerHTML = html;
 
@@ -95,6 +107,7 @@
     </a></li>`;
 
   topoFixo(document.getElementById('capa'));
+  botaoWhats(`Olá, Renata! Vi o projeto ${p.nome} no seu site e gostaria de conversar sobre um projeto.`, document.getElementById('capa'));
   surgir();
   faixasVivas();
 </script>

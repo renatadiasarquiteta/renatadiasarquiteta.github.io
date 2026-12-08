@@ -1,12 +1,15 @@
 /* Lista de projetos do site. Para incluir um projeto: crie a pasta img/projetos/<slug>
-   com as fotos 01.jpg, 02.jpg... (a 01 é a capa) e acrescente um item aqui. */
+   com as fotos 01.jpg, 02.jpg... (a 01 é a capa) e acrescente um item aqui.
+   Campos opcionais: real (fotos da obra pronta), vertical (fotos em pé, muda o ritmo da galeria),
+   credito (ex.: 'Fotos: Fulano'), coautoria (ex.: 'Fulano Arquitetura'). */
 const IMG = 'img/';
 
 const PROJETOS = [
   { slug: 'casa-ripada', nome: 'Casa Ripada', tipo: 'Arquitetura', uso: 'Residencial', ano: '2025', fotos: 3, foco: '50% 58%',
     texto: 'Uma fachada de madeira que se revela aos poucos. O ripado filtra a luz e guarda a privacidade da casa, e a pérgola desenha sombra sobre a chegada.' },
-  { slug: 'apartamento-nogueira', nome: 'Apartamento Nogueira', tipo: 'Interiores', uso: 'Residencial', ano: '2025', fotos: 6, foco: '50% 62%',
-    texto: 'Madeira escura, tons claros e uma grande mesa redonda no centro da convivência. Um apartamento pensado para receber.' },
+  { slug: 'apartamento-nogueira', nome: 'Apartamento Nogueira', tipo: 'Interiores', uso: 'Residencial', ano: '2025', fotos: 14, foco: '50% 58%',
+    real: true, vertical: true,
+    texto: 'Madeira escura, luz rasante e uma mesa redonda no centro da convivência. Um apartamento pensado para receber, onde cada peça de iluminação desenha o espaço.' },
   { slug: 'casa-ambar', nome: 'Casa Âmbar', tipo: 'Interiores', uso: 'Residencial', ano: '2025', fotos: 6, foco: '50% 55%',
     texto: 'Madeira clara do piso ao teto, luz natural e cantos desenhados para cada pessoa da família.' },
   { slug: 'casa-jardim', nome: 'Casa Jardim', tipo: 'Arquitetura', uso: 'Residencial', ano: '2025', fotos: 5, foco: '50% 42%',
@@ -46,4 +49,23 @@ function faixasVivas() {
   document.querySelectorAll('.faixa').forEach(f => io.observe(f));
 }
 
-const SIMBOLO = '<svg viewBox="0 0 311 198" fill="none" stroke="currentColor" stroke-width="6" aria-hidden="true"><path d="M4 4 L158 102 L4 194 Z"/><path d="M4 105 L156 193 L307 102 L156 12 L156 82"/></svg>';
+/* botão flutuante de WhatsApp: aparece depois da abertura e some na seção de contato */
+const WHATS = '5583993633414';
+function botaoWhats(mensagem, abertura) {
+  const a = document.createElement('a');
+  a.className = 'whats';
+  a.href = `https://wa.me/${WHATS}?text=${encodeURIComponent(mensagem)}`;
+  a.target = '_blank'; a.rel = 'noopener';
+  a.setAttribute('aria-label', 'Conversar pelo WhatsApp');
+  a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M9.2 7.6c.3 0 .5 0 .7.5l.7 1.7c.1.2 0 .5-.1.7l-.5.6c-.1.2-.2.3 0 .6.4.8 1 1.5 1.7 2.1.6.5 1.2.8 1.6 1 .2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.4.2.4.4.1.5-.2 1.2-.6 1.5-.5.4-1.2.6-1.9.4-1.1-.2-2.5-.8-3.8-2-1.4-1.3-2.3-2.8-2.5-3.9-.1-.8.2-1.6.8-2.2.2-.2.4-.3.6-.3z" fill="currentColor"/></svg><span>Fale comigo</span>';
+  document.body.appendChild(a);
+  let noContato = false;
+  const ajusta = () => a.classList.toggle('mostra', window.scrollY > abertura.offsetHeight * 0.6 && !noContato);
+  const contato = document.getElementById('contato') || document.querySelector('footer');
+  if (contato && 'IntersectionObserver' in window)
+    new IntersectionObserver(es => { noContato = es[0].isIntersecting; ajusta(); }, { rootMargin: '0px 0px -25% 0px' }).observe(contato);
+  ajusta();
+  window.addEventListener('scroll', ajusta, { passive: true });
+}
+
+const SIMBOLO ='<svg viewBox="0 0 311 198" fill="none" stroke="currentColor" stroke-width="6" aria-hidden="true"><path d="M4 4 L158 102 L4 194 Z"/><path d="M4 105 L156 193 L307 102 L156 12 L156 82"/></svg>';
