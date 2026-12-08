@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renata Dias · Arquitetura e Interiores</title>
+<meta name="description" content="Renata Dias, arquiteta em Campina Grande/PB. Projetos de arquitetura, interiores e consultoria online.">
+<meta property="og:title" content="Renata Dias · Arquitetura e Interiores">
+<meta property="og:description" content="Projetos de arquitetura, interiores e consultoria online. Campina Grande/PB.">
+<meta property="og:image" content="https://renatadias.arq.br/img/retrato-sobre.jpg">
+<meta property="og:url" content="https://renatadias.arq.br/">
+<meta name="theme-color" content="#EEEBE6">
+<link rel="icon" href="img/simbolo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --papel:#EEEBE6; --tinta:#1C1713; --texto:#4A443F; --suave:#8A837C; --fio:#CFC9C1;
+    --margem:clamp(20px,5vw,72px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--papel);color:var(--texto);font-family:'Jost','Century Gothic','Futura',Helvetica,Arial,sans-serif;font-weight:300;font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+  img{display:block;width:100%;height:auto}
+  a{color:inherit;text-decoration:none}
+  .rotulo{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--suave)}
+
+  /* topo */
+  header{display:flex;justify-content:space-between;align-items:center;padding:28px var(--margem)}
+  .marca{display:flex;align-items:center;gap:16px;color:var(--tinta)}
+  .marca svg{width:38px;height:auto}
+  .marca span{font-size:13px;letter-spacing:.38em}
+  nav{display:flex;gap:clamp(18px,3vw,44px)}
+  nav a{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--texto);padding-bottom:3px;border-bottom:1px solid transparent;transition:border-color .3s}
+  nav a:hover{border-color:var(--tinta)}
+
+  /* capa */
+  .capa{display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;padding:0 var(--margem);min-height:calc(100vh - 100px);align-items:end}
+  .capa-texto{grid-column:1 / 7;padding-bottom:clamp(40px,8vh,96px)}
+  .capa h1{font-weight:300;color:var(--tinta);font-size:clamp(38px,5.4vw,78px);line-height:1.08;letter-spacing:-.01em;margin:28px 0 40px}
+  .fio{width:56px;height:1px;background:var(--tinta);margin-bottom:28px}
+  .capa-texto p:not(.rotulo){max-width:34ch}
+  .capa-foto{grid-column:8 / 13;align-self:stretch;position:relative}
+  .capa-foto img{height:100%;max-height:calc(100vh - 100px);object-fit:cover;object-position:50% 20%}
+
+  section{padding:clamp(90px,14vh,170px) var(--margem) 0}
+  .cabeca{display:flex;align-items:baseline;gap:28px;margin-bottom:clamp(40px,7vh,80px);border-top:1px solid var(--fio);padding-top:22px}
+  .cabeca h2{font-weight:300;font-size:clamp(26px,2.6vw,36px);color:var(--tinta)}
+
+  /* projetos */
+  .projetos{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(48px,8vh,96px) 24px}
+  .projeto figcaption{display:flex;justify-content:space-between;margin-top:14px;font-size:13px;color:var(--suave)}
+  .projeto figcaption b{font-weight:400;color:var(--tinta)}
+  .p1{grid-column:1 / 9}
+  .p2{grid-column:9 / 13;align-self:end}
+  .p2 img{aspect-ratio:3/4;object-fit:cover}
+  .p3{grid-column:2 / 7}
+  .p4{grid-column:8 / 13;margin-top:18vh}
+  .p5{grid-column:1 / 6;align-self:start}
+  .p5 img{aspect-ratio:4/5;object-fit:cover}
+  .p6{grid-column:7 / 13;margin-top:10vh}
+
+  /* sobre */
+  .sobre{display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;align-items:center}
+  .sobre-foto{grid-column:1 / 6}
+  .sobre-texto{grid-column:7 / 12}
+  .sobre-texto p+p{margin-top:1.2em}
+  .sobre-texto .destaque{font-size:clamp(22px,2vw,28px);line-height:1.4;color:var(--tinta);margin-bottom:1.4em}
+
+  /* serviços */
+  .servicos{list-style:none}
+  .servicos li{display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;padding:34px 0;border-bottom:1px solid var(--fio)}
+  .servicos li:first-child{border-top:1px solid var(--fio)}
+  .servicos .n{grid-column:1 / 2;font-size:12px;color:var(--suave);padding-top:6px}
+  .servicos h3{grid-column:2 / 6;font-weight:300;font-size:clamp(21px,1.9vw,26px);color:var(--tinta)}
+  .servicos p{grid-column:7 / 12}
+
+  .faixa{margin-top:clamp(90px,14vh,170px);height:62vh;min-height:320px;overflow:hidden}
+  .faixa img{height:100%;object-fit:cover;object-position:50% 55%}
+
+  /* contato */
+  .contato{padding-bottom:clamp(90px,14vh,160px)}
+  .contato-grade{display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px}
+  .contato .chamada{grid-column:1 / 8;font-weight:300;color:var(--tinta);font-size:clamp(34px,4.6vw,64px);line-height:1.1}
+  .contato .chamada a{border-bottom:1px solid var(--fio);transition:border-color .3s}
+  .contato .chamada a:hover{border-color:var(--tinta)}
+  .contato dl{grid-column:9 / 13;align-self:end}
+  .contato dt{margin-top:22px}
+  .contato dd{color:var(--tinta)}
+  .contato dd a{border-bottom:1px solid transparent;transition:border-color .3s}
+  .contato dd a:hover{border-color:var(--tinta)}
+
+  footer{display:flex;justify-content:space-between;padding:26px var(--margem);border-top:1px solid var(--fio);font-size:12px;color:var(--suave)}
+
+  @media (max-width:820px){
+    body{font-size:16px}
+    nav{display:none}
+    .capa{display:flex;flex-direction:column-reverse;align-items:stretch;min-height:0;gap:36px}
+    .capa-foto img{max-height:70vh}
+    .capa-texto{padding-bottom:0}
+    .projetos{display:flex;flex-direction:column;gap:56px}
+    .p4,.p6{margin-top:0}
+    .sobre{display:flex;flex-direction:column;gap:40px}
+    .servicos li{display:block}
+    .servicos .n{display:block;padding:0 0 6px}
+    .servicos h3{margin-bottom:8px}
+    .contato-grade{display:block}
+    .contato dl{margin-top:48px}
+    footer{flex-direction:column;gap:6px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="marca" href="#" aria-label="Renata Dias, início">
+    <svg viewBox="0 0 311 198" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="miter" aria-hidden="true">
+      <path d="M4 4 L158 102 L4 194 Z"/>
+      <path d="M4 105 L156 193 L307 102 L156 12 L156 82"/>
+    </svg>
+    <span>RENATA DIAS</span>
+  </a>
+  <nav>
+    <a href="#projetos">Projetos</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
+
+<main>
+  <div class="capa">
+    <div class="capa-texto">
+      <p class="rotulo">Arquitetura e Interiores · Campina Grande, PB</p>
+      <h1>Presença marcante<br>na sutileza.</h1>
+      <div class="fio"></div>
+      <p>Casas, interiores e espaços comerciais desenhados com calma, para durar e para serem vividos.</p>
+    </div>
+    <div class="capa-foto">
+      <img src="img/retrato-capa.jpg" alt="Retrato da arquiteta Renata Dias">
+    </div>
+  </div>
+
+  <section id="projetos">
+    <div class="cabeca"><span class="rotulo">01</span><h2>Projetos</h2></div>
+    <div class="projetos">
+      <figure class="projeto p1"><img src="img/projeto-01.jpg" alt="Fachada de residência com madeira e jardim" loading="lazy"><figcaption><b>Residência</b><span>Arquitetura</span></figcaption></figure>
+      <figure class="projeto p2"><img src="img/projeto-02.jpg" alt="Sala de jantar com painel ripado" loading="lazy"><figcaption><b>Apartamento</b><span>Interiores</span></figcaption></figure>
+      <figure class="projeto p3"><img src="img/projeto-03.jpg" alt="Sala de estar em tons claros e madeira" loading="lazy"><figcaption><b>Living</b><span>Interiores</span></figcaption></figure>
+      <figure class="projeto p4"><img src="img/projeto-04.jpg" alt="Área externa com deck de madeira" loading="lazy"><figcaption><b>Casa</b><span>Arquitetura</span></figcaption></figure>
+      <figure class="projeto p5"><img src="img/projeto-05.jpg" alt="Escritório com estante em madeira e cadeiras claras" loading="lazy"><figcaption><b>Escritório</b><span>Comercial</span></figcaption></figure>
+      <figure class="projeto p6"><img src="img/projeto-06.jpg" alt="Loja com vitrine e expositores claros" loading="lazy"><figcaption><b>Loja</b><span>Comercial</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section id="sobre">
+    <div class="cabeca"><span class="rotulo">02</span><h2>Sobre</h2></div>
+    <div class="sobre">
+      <div class="sobre-foto"><img src="img/retrato-sobre.jpg" alt="Renata Dias em seu escritório" loading="lazy"></div>
+      <div class="sobre-texto">
+        <p class="destaque">Acredito que menos é mais, e que um bom projeto se percebe nos detalhes.</p>
+        <p>Sou Renata Dias, arquiteta em Campina Grande. Desenvolvo projetos de arquitetura e de interiores para casas, apartamentos e espaços comerciais.</p>
+        <p>Cada projeto parte de uma escuta atenta: entender quem vai viver o espaço para desenhar algo que seja só seu, sem excessos e com uma criatividade que foge do óbvio.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicos">
+    <div class="cabeca"><span class="rotulo">03</span><h2>Serviços</h2></div>
+    <ul class="servicos">
+      <li><span class="n">01</span><h3>Projeto de arquitetura</h3><p>Residências e espaços comerciais, do estudo preliminar ao projeto executivo.</p></li>
+      <li><span class="n">02</span><h3>Projeto de interiores</h3><p>Ambientes completos: layout, marcenaria, iluminação, revestimentos e mobiliário.</p></li>
+      <li><span class="n">03</span><h3>Consultoria online</h3><p>Orientação pontual e objetiva para quem quer transformar um ambiente, de onde estiver.</p></li>
+    </ul>
+  </section>
+
+  <div class="faixa"><img src="img/detalhe-materiais.jpg" alt="Mãos segurando amostras de materiais" loading="lazy"></div>
+
+  <section id="contato" class="contato">
+    <div class="cabeca"><span class="rotulo">04</span><h2>Contato</h2></div>
+    <div class="contato-grade">
+      <p class="chamada">Vamos conversar sobre o seu projeto? <a href="https://wa.me/5583993633414" target="_blank" rel="noopener">Fale comigo.</a></p>
+      <dl>
+        <dt class="rotulo">WhatsApp</dt>
+        <dd><a href="https://wa.me/5583993633414" target="_blank" rel="noopener">83 99363-3414</a></dd>
+        <dt class="rotulo">Instagram</dt>
+        <dd><a href="https://instagram.com/renatadias_arquiteta" target="_blank" rel="noopener">@renatadias_arquiteta</a></dd>
+        <dt class="rotulo">Escritório</dt>
+        <dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Design+Mall%2C+R.+Otac%C3%ADlio+Nepomuceno%2C+600+-+Catol%C3%A9%2C+Campina+Grande+-+PB%2C+58410-160" target="_blank" rel="noopener">Design Mall, Sala 1001<br>Campina Grande/PB</a></dd>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>© 2026 Renata Dias Arquitetura e Interiores</span>
+  <span>renatadias.arq.br</span>
+</footer>
+
+</body>
+</html>
