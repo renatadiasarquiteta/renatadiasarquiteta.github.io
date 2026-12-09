@@ -70,4 +70,27 @@ function botaoWhats(mensagem, abertura) {
   window.addEventListener('scroll', ajusta, { passive: true });
 }
 
-const SIMBOLO ='<svg viewBox="0 0 311 198" fill="none" stroke="currentColor" stroke-width="6" aria-hidden="true"><path d="M4 4 L158 102 L4 194 Z"/><path d="M4 105 L156 193 L307 102 L156 12 L156 82"/></svg>';
+/* menu do celular: botão "Menu" no topo, que abre uma tela com os links */
+function menuCelular() {
+  const topo = document.querySelector('.topo');
+  const links = [...topo.querySelectorAll('nav a')].map(a => `<a href="${a.getAttribute('href')}">${a.textContent}</a>`).join('');
+  const btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'abre-menu'; btn.textContent = 'Menu'; btn.setAttribute('aria-expanded', 'false');
+  topo.appendChild(btn);
+  const m = document.createElement('div');
+  m.className = 'menu-cel'; m.setAttribute('aria-hidden', 'true');
+  m.innerHTML = `<div class="topo-menu"><a class="marca" href="${topo.querySelector('.marca').getAttribute('href')}" aria-label="Renata Dias, início">${SIMBOLO}<span>RENATA DIAS</span></a><button type="button" class="abre-menu fecha">Fechar</button></div>
+    <nav>${links}</nav>
+    <div class="rodape-menu"><a href="https://wa.me/${WHATS}" target="_blank" rel="noopener">WhatsApp</a><a href="https://instagram.com/renatadias_arquiteta" target="_blank" rel="noopener">Instagram</a></div>`;
+  document.body.appendChild(m);
+  const abre = v => {
+    m.classList.toggle('aberto', v); document.body.classList.toggle('menu-aberto', v);
+    btn.setAttribute('aria-expanded', String(v)); m.setAttribute('aria-hidden', String(!v));
+  };
+  btn.addEventListener('click', () => abre(true));
+  m.querySelector('.fecha').addEventListener('click', () => abre(false));
+  m.querySelectorAll('nav a, .marca').forEach(a => a.addEventListener('click', () => abre(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') abre(false); });
+}
+
+const SIMBOLO = '<svg viewBox="0 0 311 198" fill="none" stroke="currentColor" stroke-width="6" aria-hidden="true"><path d="M4 4 L158 102 L4 194 Z"/><path d="M4 105 L156 193 L307 102 L156 12 L156 82"/></svg>';
