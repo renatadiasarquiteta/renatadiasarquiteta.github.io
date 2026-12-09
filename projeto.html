@@ -9,8 +9,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css">
-<script>document.documentElement.classList.add('js')</script>
+<!-- ao publicar mudanças em site.css ou projetos.js, aumente o número de ?v= nas duas páginas -->
+<link rel="stylesheet" href="site.css?v=6">
+<script src="projetos.js?v=6"></script>
+<script>
+  document.documentElement.classList.add('js');
+  /* começa a baixar logo a capa do projeto */
+  const slugPre = new URLSearchParams(location.search).get('p');
+  const projPre = PROJETOS.find(p => p.slug === slugPre) || PROJETOS[0];
+  const pre = document.createElement('link'); pre.rel = 'preload'; pre.as = 'image'; pre.href = foto(projPre, 1); document.head.appendChild(pre);
+</script>
 </head>
 <body>
 
@@ -53,7 +61,6 @@
   <a href="index.html#contato">Fale comigo</a>
 </footer>
 
-<script src="projetos.js"></script>
 <script>
   document.getElementById('simbolo-topo').outerHTML = SIMBOLO;
 
