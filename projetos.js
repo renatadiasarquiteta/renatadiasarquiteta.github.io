@@ -87,6 +87,7 @@ function instagram(caixa) {
   caixa.innerHTML = Array.from({ length: FOTOS_INSTAGRAM }, (_, i) => `
     <a class="insta-foto" href="${PERFIL_INSTAGRAM}" target="_blank" rel="noopener" aria-label="Ver no Instagram">
       <img src="${IMG}instagram/${String(i + 1).padStart(2, '0')}.jpg" alt="" loading="lazy">
+      <span class="insta-veu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg>Ver no Instagram</span>
     </a>`).join('');
 }
 

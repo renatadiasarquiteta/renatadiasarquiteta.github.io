@@ -84,13 +84,19 @@ a{color:inherit;text-decoration:none}
 .insta-intro{display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;align-items:end;margin-bottom:clamp(40px,6vh,64px)}
 .insta-intro .rotulo{grid-column:1 / 13;margin-bottom:28px}
 .insta-intro h2{grid-column:1 / 9;font-weight:300;font-size:clamp(30px,3.4vw,50px);line-height:1.12;color:var(--tinta)}
-.insta-perfil{grid-column:10 / 13;justify-self:end;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--tinta);padding-bottom:4px;border-bottom:1px solid var(--fio);transition:border-color .3s;white-space:nowrap}
-.insta-perfil:hover{border-color:var(--tinta)}
-.insta-perfil .seta{display:inline-block;width:28px;height:1px;background:currentColor;vertical-align:middle;margin-left:10px}
+.insta-chamada{grid-column:9 / 13;justify-self:end;display:flex;flex-direction:column;align-items:flex-start;gap:20px;max-width:340px}
+.insta-chamada p{font-size:15px;line-height:1.7;color:var(--texto)}
+.insta-seguir{display:inline-flex;align-items:center;gap:14px;height:54px;padding:0 30px 0 24px;background:var(--tinta);color:var(--papel);font-size:11px;letter-spacing:.26em;text-transform:uppercase;transition:background-color .3s}
+.insta-seguir svg{width:20px;height:20px;flex:none}
+.insta-seguir:hover{background:#3B342E}
+.insta-arroba{font-size:12px;letter-spacing:.12em;color:var(--suave);margin-top:-6px}
 .insta-posts{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(6px,.8vw,12px)}
-.insta-foto{display:block;overflow:hidden;aspect-ratio:1/1;background:var(--fio)}
-.insta-foto img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),opacity .6s}
-.insta-foto:hover img{transform:scale(1.04);opacity:.86}
+.insta-foto{position:relative;display:block;overflow:hidden;aspect-ratio:1/1;background:var(--fio)}
+.insta-foto img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.insta-veu{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(28,23,19,.48);color:var(--papel);font-size:10px;letter-spacing:.26em;text-transform:uppercase;opacity:0;transition:opacity .5s}
+.insta-veu svg{width:30px;height:30px}
+.insta-foto:hover img{transform:scale(1.05)}
+.insta-foto:hover .insta-veu,.insta-foto:focus-visible .insta-veu{opacity:1}
 
 /* contato */
 .contato{display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;padding:clamp(100px,16vh,190px) var(--margem)}
@@ -241,7 +247,9 @@ section{scroll-margin-top:56px}
   .insta-intro{display:block;margin-bottom:28px}
   .insta-intro .rotulo{margin-bottom:18px}
   .insta-intro h2{font-size:28px}
-  .insta-perfil{display:inline-block;margin-top:22px}
+  .insta-chamada{max-width:none;margin-top:22px;gap:16px}
+  .insta-seguir{width:100%;justify-content:center;padding:0 20px}
+  .insta-veu{display:none}
   .insta-posts{grid-template-columns:repeat(3,1fr);gap:4px}
 
   /* WhatsApp */
