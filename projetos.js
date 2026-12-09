@@ -5,27 +5,28 @@
 const IMG = 'img/';
 
 const PROJETOS = [
-  { slug: 'casa-entardecer', nome: 'Casa D&D', tipo: 'Arquitetura e Interiores', uso: 'Residencial', ano: '2026', fotos: 15, foco: '58% 60%',
+  { slug: 'casa-entardecer', nome: 'Casa D | D',tipo: 'Arquitetura e Interiores', uso: 'Residencial', ano: '2026', fotos: 15, foco: '58% 60%',
     texto: 'Volumes claros, madeira e pedra do lado de fora. Por dentro, pé-direito duplo, tons suaves e ambientes que se abrem para o jardim e para a piscina. Nas suítes, cada filho ganhou uma atmosfera própria.' },
+  { slug: 'clinica-cnn', nome: 'Clínica CNN', tipo: 'Arquitetura e Interiores', uso: 'Comercial', ano: '2026', fotos: 5, foco: '50% 60%',
+    texto: 'Uma fachada recolhida, em tons de pedra clara e madeira, que se ilumina ao fim do dia. Por dentro, recepção acolhedora, luz indireta e mobiliário de formas suaves.' },
   { slug: 'apartamento-areia', nome: 'Apartamento Areia', tipo: 'Interiores', uso: 'Residencial', ano: '2026', fotos: 9, foco: '50% 55%',
     texto: 'Um apartamento alto e luminoso. Tons de areia, curvas suaves e luz embutida nos painéis fazem a sala, a cozinha e a suíte conversarem com a vista da cidade.' },
   { slug: 'cozinha-pedra', nome: 'Cozinha Pedra', tipo: 'Interiores', uso: 'Residencial', ano: '2026', fotos: 5, foco: '50% 55%',
     texto: 'Uma cozinha em Rondônia pensada para reunir: ilha em pedra com mesa de madeira acoplada, marcenaria clara e plantas suspensas sobre a bancada.' },
   { slug: 'suite-de-campo', nome: 'Suíte de Campo', tipo: 'Interiores', uso: 'Residencial', ano: '2026', fotos: 3, foco: '50% 55%',
     texto: 'Uma suíte numa casa de campo. Madeira, linho e luz quente, com a varanda aberta para a paisagem.' },
-  { slug: 'casa-ripada', nome: 'Casa H&T', tipo: 'Arquitetura', uso: 'Residencial', ano: '2025', fotos: 3, foco: '50% 58%',
-    texto: 'Uma fachada de madeira que se revela aos poucos. O ripado filtra a luz e guarda a privacidade da casa, e a pérgola desenha sombra sobre a chegada.' },
-  { slug: 'apartamento-nogueira', nome: 'Apartamento Nogueira', tipo: 'Interiores', uso: 'Residencial', ano: '2025', fotos: 14, foco: '50% 58%',
+  { slug: 'apartamento-nogueira', nome: 'Apartamento C | E', tipo: 'Interiores', uso: 'Residencial', ano: '2025', fotos: 14, foco: '50% 58%',
     real: true, vertical: true,
     texto: 'Madeira escura, luz rasante e uma mesa redonda no centro da convivência. Um apartamento pensado para receber, onde cada peça de iluminação desenha o espaço.' },
-  { slug: 'casa-ambar', nome: 'Casa A&G', tipo: 'Interiores', uso: 'Residencial', ano: '2025', fotos: 6, foco: '50% 55%',
-    texto: 'Madeira clara do piso ao teto, luz natural e cantos desenhados para cada pessoa da família.' },
-  { slug: 'casa-jardim', nome: 'Casa A&T', tipo: 'Arquitetura', uso: 'Residencial', ano: '2025', fotos: 5, foco: '50% 42%',
-    texto: 'Volumes brancos, vidro e vegetação. A casa se abre para jardins laterais e para um deck de madeira nos fundos.' },
-  { slug: 'consultorio-sereno', nome: 'Consultório Sereno', tipo: 'Interiores', uso: 'Comercial', ano: '2025', fotos: 5, foco: '50% 60%',
-    texto: 'Um consultório de saúde mental em tons suaves, madeira e formas arredondadas, para acolher com calma.' },
-  { slug: 'loja-e-clinica', nome: 'Loja e Clínica', tipo: 'Interiores', uso: 'Comercial', ano: '2025', fotos: 4, foco: '50% 50%',
-    texto: 'Loja de calçados e espaço de cuidado com os pés no mesmo endereço, organizados por uma estrutura leve e clara.' }
+  { slug: 'casa-jardim', nome: 'Casa A | T', tipo: 'Arquitetura', uso: 'Residencial', ano: '2025', fotos: 4, foco: '50% 60%',
+    vertical: true,
+    texto: 'Volumes brancos, grandes aberturas e vegetação subindo pela fachada. À noite, a luz desenha as linhas da casa.' },
+  { slug: 'apartamento-cc', nome: 'Apartamento C | C', tipo: 'Interiores', uso: 'Residencial', ano: '2025', fotos: 3, foco: '50% 55%',
+    texto: 'Salas integradas à varanda, com madeira nas paredes, tons claros e pendentes marcando a mesa de jantar.' },
+  { slug: 'clinica-pediatria', nome: 'Clínica de Pediatria', tipo: 'Interiores', uso: 'Comercial', ano: '2025', fotos: 4, foco: '50% 60%',
+    texto: 'Uma sala de atendimento infantil em cores suaves, piso lúdico e marcenaria clara: um espaço pensado para a criança se sentir à vontade.' },
+  { slug: 'consultorio-medico', nome: 'Consultório Médico', tipo: 'Interiores', uso: 'Comercial', ano: '2025', fotos: 3, foco: '50% 55%',
+    texto: 'Um consultório com vista para a cidade: estante em madeira iluminada, poltronas de formas arredondadas e uma mesa que convida à conversa.' }
 ];
 
 const foto = (p, n) => `${IMG}projetos/${p.slug}/${String(n).padStart(2, '0')}.jpg`;
@@ -76,27 +77,17 @@ function botaoWhats(mensagem, abertura) {
   window.addEventListener('scroll', ajusta, { passive: true });
 }
 
-/* Publicações do Instagram mostradas no site: o código de cada uma é o trecho do link
-   instagram.com/p/<código>/ (no app: "..." > "Copiar link"). Para trocar, basta editar esta lista. */
-const POSTS_INSTAGRAM = ['DdENj-hgNty', 'DgfVgacxMyV', 'DgNy_SfzlU0', 'DgLQHz-GBYO', 'DgGXf3bTwSY', 'Df7VpVlRwQY'];
+/* seção do Instagram: mosaico de fotos quadradas (img/instagram/01.jpg...) que levam ao perfil.
+   Para trocar uma foto, substitua o arquivo; para mudar a quantidade, ajuste FOTOS_INSTAGRAM. */
+const PERFIL_INSTAGRAM = 'https://instagram.com/renatadias_arquiteta';
+const FOTOS_INSTAGRAM = 6;
 
-/* seção do Instagram: usa o código oficial de incorporação, carregado só quando a seção se aproxima */
 function instagram(caixa) {
   if (!caixa) return;
-  caixa.innerHTML = POSTS_INSTAGRAM.map(c => `
-    <div class="insta-post"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/${c}/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14">
-      <a href="https://www.instagram.com/p/${c}/" target="_blank" rel="noopener">Ver esta publicação no Instagram</a>
-    </blockquote></div>`).join('');
-  let carregou = false;
-  const carrega = () => {
-    if (carregou) return; carregou = true;
-    if (window.instgrm) { window.instgrm.Embeds.process(); return; }
-    const s = document.createElement('script'); s.async = true; s.src = 'https://www.instagram.com/embed.js';
-    document.body.appendChild(s);
-  };
-  if (!('IntersectionObserver' in window)) { carrega(); return; }
-  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); carrega(); } }, { rootMargin: '900px 0px' });
-  io.observe(caixa);
+  caixa.innerHTML = Array.from({ length: FOTOS_INSTAGRAM }, (_, i) => `
+    <a class="insta-foto" href="${PERFIL_INSTAGRAM}" target="_blank" rel="noopener" aria-label="Ver no Instagram">
+      <img src="${IMG}instagram/${String(i + 1).padStart(2, '0')}.jpg" alt="" loading="lazy">
+    </a>`).join('');
 }
 
 /* menu do celular:botão "Menu" no topo, que abre uma tela com os links */
