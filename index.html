@@ -15,8 +15,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&display=swap" rel="stylesheet">
 <!-- ao publicar mudanças em site.css ou projetos.js, aumente o número de ?v= nas duas páginas -->
-<link rel="stylesheet" href="site.css?v=8">
-<script src="projetos.js?v=8"></script>
+<link rel="stylesheet" href="site.css?v=9">
+<script src="projetos.js?v=9"></script>
 <script>
   document.documentElement.classList.add('js');
   /* começa a baixar logo a primeira imagem da abertura */
@@ -91,6 +91,15 @@
 
   <div class="respiro"><img src="img/detalhe-materiais.jpg" alt="Mãos segurando amostras de materiais" loading="lazy"></div>
 
+  <section id="instagram" class="insta">
+    <div class="insta-intro">
+      <p class="rotulo surge">Instagram</p>
+      <h2 class="surge">Projetos, obras e bastidores,<br>no dia a dia.</h2>
+      <a class="insta-perfil surge" href="https://instagram.com/renatadias_arquiteta" target="_blank" rel="noopener">@renatadias_arquiteta <i class="seta"></i></a>
+    </div>
+    <div class="insta-posts" id="insta-posts"></div>
+  </section>
+
   <section id="contato" class="contato">
     <p class="rotulo surge">Contato</p>
     <p class="chamada surge">Vamos conversar sobre o seu projeto? <a href="https://wa.me/5583993633414" target="_blank" rel="noopener">Fale comigo.</a></p>
@@ -146,6 +155,7 @@
   botaoWhats('Olá, Renata! Vim pelo seu site e gostaria de conversar sobre um projeto.', document.getElementById('abertura'));
   surgir();
   faixasVivas();
+  instagram(document.getElementById('insta-posts'));
 </script>
 </body>
 </html>

@@ -79,6 +79,19 @@ a{color:inherit;text-decoration:none}
 .respiro{margin-top:clamp(110px,18vh,210px);height:70vh;min-height:340px;overflow:hidden}
 .respiro img{height:100%;object-fit:cover;object-position:50% 55%}
 
+/* instagram: publicações incorporadas, sem a moldura arredondada e a sombra do Instagram */
+.insta{padding:clamp(100px,16vh,190px) var(--margem) 0}
+.insta-intro{display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;align-items:end;margin-bottom:clamp(40px,6vh,64px)}
+.insta-intro .rotulo{grid-column:1 / 13;margin-bottom:28px}
+.insta-intro h2{grid-column:1 / 9;font-weight:300;font-size:clamp(30px,3.4vw,50px);line-height:1.12;color:var(--tinta)}
+.insta-perfil{grid-column:10 / 13;justify-self:end;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--tinta);padding-bottom:4px;border-bottom:1px solid var(--fio);transition:border-color .3s;white-space:nowrap}
+.insta-perfil:hover{border-color:var(--tinta)}
+.insta-perfil .seta{display:inline-block;width:28px;height:1px;background:currentColor;vertical-align:middle;margin-left:10px}
+.insta-posts{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,28px);align-items:start}
+.insta-post{min-width:0}
+.insta-posts .instagram-media,.insta-posts iframe.instagram-media{min-width:0 !important;width:100% !important;max-width:none !important;margin:0 !important;border-radius:0 !important;box-shadow:none !important;border:1px solid var(--fio) !important;background:#fff !important}
+.insta-posts blockquote.instagram-media{min-height:420px;display:flex;align-items:center;justify-content:center;padding:24px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--suave)}
+
 /* contato */
 .contato{display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;padding:clamp(100px,16vh,190px) var(--margem)}
 .contato .rotulo{grid-column:1 / 13;margin-bottom:28px}
@@ -223,6 +236,16 @@ section{scroll-margin-top:56px}
   .processo-fotos{grid-template-columns:1fr 1fr;gap:8px}
   .pf1{grid-column:1 / 3}
   .pf2,.pf3{grid-column:auto;margin-top:0}
+
+  /* instagram: publicações lado a lado, arrastando para o lado */
+  .insta{padding-top:76px}
+  .insta-intro{display:block;margin-bottom:28px}
+  .insta-intro .rotulo{margin-bottom:18px}
+  .insta-intro h2{font-size:28px}
+  .insta-perfil{display:inline-block;margin-top:22px}
+  .insta-posts{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(-1 * var(--margem));padding:0 var(--margem) 8px;scroll-padding:0 var(--margem);-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .insta-posts::-webkit-scrollbar{display:none}
+  .insta-post{flex:0 0 86%;scroll-snap-align:start}
 
   /* WhatsApp */
   .whats{width:46px;height:46px;padding:0;justify-content:center;right:14px;bottom:14px}
