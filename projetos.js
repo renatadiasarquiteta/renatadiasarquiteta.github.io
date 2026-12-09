@@ -89,7 +89,12 @@ function menuCelular() {
   };
   btn.addEventListener('click', () => abre(true));
   m.querySelector('.fecha').addEventListener('click', () => abre(false));
-  m.querySelectorAll('nav a, .marca').forEach(a => a.addEventListener('click', () => abre(false)));
+  m.querySelectorAll('nav a, .marca').forEach(a => a.addEventListener('click', e => {
+    abre(false);
+    /* link para uma seção da mesma página: fecha o menu e só então rola até ela */
+    const h = a.getAttribute('href'), alvo = h.startsWith('#') ? document.querySelector(h) : null;
+    if (alvo) { e.preventDefault(); history.replaceState(null, '', h); requestAnimationFrame(() => alvo.scrollIntoView({ behavior: 'smooth' })); }
+  }));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') abre(false); });
 }
 
