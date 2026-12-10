@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&display=swap" rel="stylesheet">
 <!-- ao publicar mudanças em site.css ou projetos.js, aumente o número de ?v= nas páginas -->
-<link rel="stylesheet" href="site.css?v=18">
-<script src="medicao.js?v=18"></script>
-<script src="projetos.js?v=18"></script>
+<link rel="stylesheet" href="site.css?v=19">
+<script src="medicao.js?v=19"></script>
+<script src="projetos.js?v=19"></script>
 <script>
   document.documentElement.classList.add('js');
   /* começa a baixar logo a capa do projeto */
@@ -97,7 +97,7 @@
   capa.src = foto(p, 1); capa.alt = p.nome; capa.style.objectPosition = p.foco;
   document.getElementById('capa-rotulo').textContent = `${p.tipo} · ${p.uso} · ${p.ano}`;
   document.getElementById('capa-nome').textContent = p.nome;
-  document.getElementById('capa-n').textContent = `${dois(i + 1)} / ${dois(PROJETOS.length)}`;
+  document.getElementById('capa-n').textContent = `Projeto ${dois(i + 1)} de ${dois(PROJETOS.length)}`;
   requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById('capa').classList.add('pronta')));
 
   /* apresentação: a ideia, a ficha e o texto */
@@ -108,7 +108,7 @@
     linha('Projeto', p.tipo) + linha('Uso', p.uso) + linha('Ano', p.ano) + linha('Local', p.local) + linha('Área', p.area) +
     linha('Coautoria', p.coautoria) +
     linha('Imagens', (p.real ? 'Obra concluída' : 'Imagens 3D') + (p.credito ? '<br>' + p.credito : '')) +
-    linha('Materiais', (p.materiais || []).join('<br>')) +
+    linha('Materiais', (p.materiais || []).map(([m, onde]) => `<span class="mat">${m}${onde ? `<small>${onde}</small>` : ''}</span>`).join('')) +
     linha('Ambientes', caps.map((c, k) => `<a href="#cap-${k + 1}">${c.t}</a>`).join('<br>'));
   document.getElementById('texto').innerHTML = [].concat(p.texto || []).map(t => `<p>${t}</p>`).join('');
 
@@ -119,7 +119,7 @@
     const k = ordem.push(n) - 1, leg = (p.leg || {})[n] || '';
     return `<figure class="${cls} surge"><a class="amplia" href="${foto(p, n)}" data-k="${k}" aria-label="Ampliar: ${leg || p.nome}">` +
       `<img src="${foto(p, n)}" alt="${leg || p.nome + ', imagem ' + n}" loading="lazy"></a>` +
-      (leg ? `<figcaption><span class="n">${dois(n)}</span>${leg}</figcaption>` : '') + `</figure>`;
+      (leg ? `<figcaption>${leg}</figcaption>` : '') + `</figure>`;
   };
   document.getElementById('capitulos').innerHTML = caps.map((c, k) => {
     const resto = [...c.f]; let fotos = '';
@@ -140,7 +140,7 @@
     atual = (k + ordem.length) % ordem.length;
     const n = ordem[atual];
     vImg.src = foto(p, n); vImg.alt = (p.leg || {})[n] || p.nome;
-    document.getElementById('visor-n').textContent = `${dois(atual + 1)} / ${dois(ordem.length)}`;
+    document.getElementById('visor-n').textContent = `Imagem ${atual + 1} de ${ordem.length}`;
     document.getElementById('visor-leg').textContent = (p.leg || {})[n] || '';
     [atual - 1, atual + 1].forEach(v => { const im = new Image(); im.src = foto(p, ordem[(v + ordem.length) % ordem.length]); });
   };

@@ -161,6 +161,9 @@ footer{display:flex;justify-content:space-between;padding:26px var(--margem);bor
 .ficha-dados{grid-column:1 / 5;display:grid;grid-template-columns:auto 1fr;gap:12px 24px;align-content:start;font-size:14px;line-height:1.6}
 .ficha-dados dt{padding-top:3px}
 .ficha-dados dd{color:var(--tinta)}
+.ficha-dados .mat{display:block}
+.ficha-dados .mat + .mat{margin-top:8px}
+.ficha-dados .mat small{display:block;font-size:12.5px;line-height:1.45;color:var(--suave)}
 .ficha-dados dd a{border-bottom:1px solid transparent;transition:border-color .3s}
 .ficha-dados dd a:hover{border-color:var(--tinta)}
 .apresenta-texto{grid-column:6 / 12;font-size:17px;line-height:1.8}
@@ -180,8 +183,7 @@ footer{display:flex;justify-content:space-between;padding:26px var(--margem);bor
 .cap-fotos img{aspect-ratio:auto 3/2;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
 .cap-fotos.em-pe img{aspect-ratio:auto 2/3}
 .cap-fotos .amplia:hover img{transform:scale(1.025)}
-.cap-fotos figcaption{display:flex;gap:14px;margin-top:14px;font-size:13px;line-height:1.55;color:var(--texto);max-width:52ch}
-.cap-fotos figcaption .n{flex:none;font-size:10px;letter-spacing:.24em;color:var(--suave);padding-top:2px}
+.cap-fotos figcaption{margin-top:14px;font-size:13px;line-height:1.55;color:var(--texto);max-width:52ch}
 .f-L{grid-column:1 / 13;margin:0 calc(var(--margem) * -1)}
 .f-L img{max-height:92vh;object-fit:cover}
 .f-L figcaption{padding:0 var(--margem)}
