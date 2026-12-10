@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de Privacidade · Renata Dias</title>
+<meta name="description" content="Como o site renatadias.arq.br trata dados de visitantes e cookies.">
+<meta name="theme-color" content="#1C1713">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/simbolo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<!-- ao publicar mudanças em site.css ou projetos.js, aumente o número de ?v= nas páginas -->
+<link rel="stylesheet" href="site.css?v=17">
+<script src="medicao.js?v=17"></script>
+<script src="projetos.js?v=17"></script>
+</head>
+<body>
+
+<header class="topo solido">
+  <a class="marca" href="index.html" aria-label="Renata Dias, início"><span id="simbolo-topo"></span><span>RENATA DIAS</span></a>
+  <nav>
+    <a href="index.html#projetos">Projetos</a>
+    <a href="index.html#sobre">Sobre</a>
+    <a href="index.html#contato">Contato</a>
+  </nav>
+</header>
+
+<main class="legal">
+  <div class="legal-titulo">
+    <p class="rotulo">Atualizada em 9 de dezembro de 2026</p>
+    <h1>Política de Privacidade</h1>
+  </div>
+
+  <div class="legal-texto">
+    <p class="legal-abre">Este site existe para mostrar o meu trabalho. Ele não pede cadastro, não tem formulários e não vende nem compartilha dados de quem o visita. Aqui explico, de forma simples, o que é medido e como você decide sobre isso.</p>
+
+    <h2>Quem é responsável</h2>
+    <p>Renata Dias Arquitetura e Interiores, Campina Grande, Paraíba. Para qualquer assunto sobre privacidade, fale comigo pelo WhatsApp <a href="https://wa.me/5583993633414" target="_blank" rel="noopener">(83) 99363-3414</a>.</p>
+
+    <h2>O que é medido, e só se você aceitar</h2>
+    <p>Uso o Google Analytics para entender como o site é visitado. Ele só é ativado se você clicar em <em>Aceitar</em> no aviso de cookies. Com o seu consentimento, são registrados dados como:</p>
+    <ul>
+      <li>as páginas e os projetos vistos, e por quanto tempo;</li>
+      <li>de onde veio a visita (Instagram, Google, link direto);</li>
+      <li>cidade aproximada, tipo de aparelho e navegador;</li>
+      <li>cliques nos botões de WhatsApp e Instagram.</li>
+    </ul>
+    <p>Não coleto nome, e-mail, telefone nem qualquer dado que identifique você diretamente. Os números aparecem para mim apenas de forma agregada, como “120 visitas vindas do Instagram”.</p>
+
+    <h2>Cookies</h2>
+    <p>Se você aceitar, o Google Analytics grava dois cookies no seu navegador, <em>_ga</em> e <em>_ga_HVH0FFRVM1</em>, que servem para distinguir uma visita de outra e duram até dois anos. Se você recusar, eles não são gravados. Sua escolha fica guardada no próprio navegador, para que o aviso não apareça a cada visita.</p>
+    <p>Você pode mudar de ideia quando quiser pelo link <a href="#" id="abrir-cookies">Cookies</a>, que também fica no rodapé de todas as páginas. Ao recusar depois de ter aceitado, os cookies do Google Analytics são apagados.</p>
+
+    <h2>Base legal e compartilhamento</h2>
+    <p>A medição de visitas se apoia no seu consentimento, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, art. 7º, I). Os dados são processados pelo Google, que fornece o serviço e pode armazená-los em servidores fora do Brasil, com as garantias previstas na lei. Não há uso para anúncios: os recursos de publicidade e de compartilhamento de dados com o Google para outros fins estão desativados.</p>
+
+    <h2>Por quanto tempo</h2>
+    <p>Os dados detalhados das visitas ficam guardados pelo prazo de retenção do Google Analytics, hoje de dois meses. Depois disso, permanecem apenas os totais, sem nenhuma identificação.</p>
+
+    <h2>Quando você me chama</h2>
+    <p>Ao clicar em WhatsApp ou Instagram, você sai do site e a conversa acontece nesses aplicativos, sob as regras de privacidade deles. O que você me enviar por lá é usado apenas para responder e conversar sobre o seu projeto.</p>
+
+    <h2>Seus direitos</h2>
+    <p>Você pode pedir confirmação de tratamento, acesso, correção ou exclusão de dados, e revogar o consentimento a qualquer momento, como garante o art. 18 da LGPD. Basta falar comigo pelo WhatsApp acima ou usar o link Cookies. Você também pode recorrer à Autoridade Nacional de Proteção de Dados (ANPD).</p>
+
+    <h2>Mudanças</h2>
+    <p>Se esta política mudar, a data no topo da página será atualizada.</p>
+  </div>
+</main>
+
+<footer>
+  <span>© 2026 Renata Dias Arquitetura e Interiores</span>
+  <a href="index.html">renatadias.arq.br</a>
+</footer>
+
+<script>
+  document.getElementById('simbolo-topo').outerHTML = SIMBOLO;
+  menuCelular();
+  document.getElementById('abrir-cookies').addEventListener('click', e => { e.preventDefault(); avisoCookies(true); });
+</script>
+</body>
+</html>

@@ -36,7 +36,7 @@ function avisoCookies(forcar) {
   const aviso = document.createElement('div');
   aviso.id = 'aviso-cookies'; aviso.className = 'aviso-cookies';
   aviso.setAttribute('role', 'dialog'); aviso.setAttribute('aria-label', 'Aviso de cookies');
-  aviso.innerHTML = `<p>Este site usa cookies para entender como é visitado. Nenhum dado é usado para anúncios.</p>
+  aviso.innerHTML = `<p>Este site usa cookies para entender como é visitado. Nenhum dado é usado para anúncios. <a href="privacidade.html">Política de privacidade</a></p>
     <div class="aviso-botoes"><button type="button" data-escolha="nao">Recusar</button><button type="button" data-escolha="sim" class="aceitar">Aceitar</button></div>`;
   aviso.addEventListener('click', e => {
     const b = e.target.closest('button[data-escolha]'); if (!b) return;
@@ -67,7 +67,8 @@ document.addEventListener('DOMContentLoaded', () => {
   if (rodape) {
     const link = document.createElement('button'); link.type = 'button'; link.className = 'link-cookies'; link.textContent = 'Cookies';
     link.addEventListener('click', () => avisoCookies(true));
-    rodape.append(' · ', link);
+    const priv = document.createElement('a'); priv.href = 'privacidade.html'; priv.className = 'link-cookies'; priv.textContent = 'Privacidade';
+    rodape.append(' · ', link, ' · ', priv);
   }
   setTimeout(() => avisoCookies(false), 1200);
 });
