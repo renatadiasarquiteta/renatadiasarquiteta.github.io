@@ -9,10 +9,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&display=swap" rel="stylesheet">
-<!-- ao publicar mudanças em site.css ou projetos.js, aumente o número de ?v= nas duas páginas -->
-<link rel="stylesheet" href="site.css?v=17">
-<script src="medicao.js?v=17"></script>
-<script src="projetos.js?v=17"></script>
+<!-- ao publicar mudanças em site.css ou projetos.js, aumente o número de ?v= nas páginas -->
+<link rel="stylesheet" href="site.css?v=18">
+<script src="medicao.js?v=18"></script>
+<script src="projetos.js?v=18"></script>
 <script>
   document.documentElement.classList.add('js');
   /* começa a baixar logo a capa do projeto */
@@ -44,15 +44,28 @@
     </div>
   </div>
 
-  <div class="ficha">
-    <dl class="surge" id="ficha-dados"></dl>
-    <p class="surge" id="ficha-texto"></p>
-  </div>
+  <section class="apresenta">
+    <p class="rotulo surge">O projeto</p>
+    <p class="frase surge" id="frase"></p>
+    <div class="apresenta-corpo">
+      <dl class="ficha-dados surge" id="ficha-dados"></dl>
+      <div class="apresenta-texto surge" id="texto"></div>
+    </div>
+  </section>
 
-  <div class="galeria" id="galeria"></div>
+  <div id="capitulos"></div>
+
+  <section class="convite">
+    <p class="rotulo surge">Seu projeto</p>
+    <h2 class="surge">Cada projeto começa com uma conversa.</h2>
+    <div class="convite-acao surge">
+      <p>Conte o que você imagina para o seu espaço. Eu respondo pessoalmente.</p>
+      <a class="convite-botao" id="convite-botao" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M9.2 7.6c.3 0 .5 0 .7.5l.7 1.7c.1.2 0 .5-.1.7l-.5.6c-.1.2-.2.3 0 .6.4.8 1 1.5 1.7 2.1.6.5 1.2.8 1.6 1 .2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.4.2.4.4.1.5-.2 1.2-.6 1.5-.5.4-1.2.6-1.9.4-1.1-.2-2.5-.8-3.8-2-1.4-1.3-2.3-2.8-2.5-3.9-.1-.8.2-1.6.8-2.2.2-.2.4-.3.6-.3z" fill="currentColor"/></svg>Conversar pelo WhatsApp</a>
+    </div>
+  </section>
 
   <div class="proximo">
-    <span class="rotulo">Próximo projeto</span>
+    <div class="proximo-topo"><span class="rotulo">Próximo projeto</span><a class="rotulo todos" href="index.html#projetos">Todos os projetos</a></div>
     <ul class="faixas" id="proximo"></ul>
   </div>
 </main>
@@ -62,6 +75,14 @@
   <a href="index.html#contato">Fale comigo</a>
 </footer>
 
+<div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Imagens do projeto" aria-hidden="true">
+  <div class="visor-topo"><span class="visor-n" id="visor-n"></span><button type="button" class="visor-fecha" id="visor-fecha">Fechar</button></div>
+  <div class="visor-palco" id="visor-palco"><img id="visor-img" alt=""></div>
+  <p class="visor-leg" id="visor-leg"></p>
+  <button type="button" class="visor-seta ant" id="visor-ant" aria-label="Imagem anterior"><svg viewBox="0 0 48 16" aria-hidden="true"><path d="M47 8H2M9 1 2 8l7 7" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>
+  <button type="button" class="visor-seta prox" id="visor-prox" aria-label="Próxima imagem"><svg viewBox="0 0 48 16" aria-hidden="true"><path d="M1 8h45M39 1l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>
+</div>
+
 <script>
   document.getElementById('simbolo-topo').outerHTML = SIMBOLO;
 
@@ -70,6 +91,7 @@
   const p = PROJETOS[i];
   const dois = n => String(n).padStart(2, '0');
 
+  /* capa */
   document.title = `${p.nome} · Renata Dias`;
   const capa = document.getElementById('capa-img');
   capa.src = foto(p, 1); capa.alt = p.nome; capa.style.objectPosition = p.foco;
@@ -78,35 +100,84 @@
   document.getElementById('capa-n').textContent = `${dois(i + 1)} / ${dois(PROJETOS.length)}`;
   requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById('capa').classList.add('pronta')));
 
+  /* apresentação: a ideia, a ficha e o texto */
+  const caps = p.capitulos || [];
+  document.getElementById('frase').textContent = p.frase || '';
+  const linha = (t, v) => v ? `<dt class="rotulo">${t}</dt><dd>${v}</dd>` : '';
   document.getElementById('ficha-dados').innerHTML =
-    `<dt class="rotulo">Projeto</dt><dd>${p.tipo}</dd><dt class="rotulo">Uso</dt><dd>${p.uso}</dd><dt class="rotulo">Ano</dt><dd>${p.ano}</dd>` +
-    (p.coautoria ? `<dt class="rotulo">Coautoria</dt><dd>${p.coautoria}</dd>` : '') +
-    `<dt class="rotulo">Imagens</dt><dd>${p.real ? 'Obra concluída' : 'Imagens 3D'}${p.credito ? '<br>' + p.credito : ''}</dd>`;
-  document.getElementById('ficha-texto').textContent = p.texto;
+    linha('Projeto', p.tipo) + linha('Uso', p.uso) + linha('Ano', p.ano) + linha('Local', p.local) + linha('Área', p.area) +
+    linha('Coautoria', p.coautoria) +
+    linha('Imagens', (p.real ? 'Obra concluída' : 'Imagens 3D') + (p.credito ? '<br>' + p.credito : '')) +
+    linha('Materiais', (p.materiais || []).join('<br>')) +
+    linha('Ambientes', caps.map((c, k) => `<a href="#cap-${k + 1}">${c.t}</a>`).join('<br>'));
+  document.getElementById('texto').innerHTML = [].concat(p.texto || []).map(t => `<p>${t}</p>`).join('');
 
-  /* galeria: fotos deitadas alternam imagem cheia, par e recuadas; fotos em pé alternam par, centro e trio */
-  const resto = []; for (let n = 2; n <= p.fotos; n++) resto.push(n);
-  let html = '', k = 0, lado = 0;
-  const fig = (n, cls) => `<figure class="${cls} surge"><img src="${foto(p, n)}" alt="${p.nome}, imagem ${n}" loading="lazy"></figure>`;
-  if (p.vertical) {
-    const ritmo = ['par', 'centro', 'trio'];
-    while (resto.length) {
-      const vez = ritmo[k++ % ritmo.length];
-      if (vez === 'trio' && resto.length >= 3) html += fig(resto.shift(), 'v-t1') + fig(resto.shift(), 'v-t2') + fig(resto.shift(), 'v-t3');
-      else if (vez !== 'centro' && resto.length >= 2) html += fig(resto.shift(), 'v-a') + fig(resto.shift(), 'v-b');
-      else html += fig(resto.shift(), 'v-centro');
+  /* capítulos: um por ambiente, com a nota e as fotos montadas linha a linha */
+  const ordem = []; /* sequência das fotos para o visor */
+  const quantas = { L: 1, A: 1, E: 1, R: 1, D: 2, T: 3 };
+  const fig = (n, cls) => {
+    const k = ordem.push(n) - 1, leg = (p.leg || {})[n] || '';
+    return `<figure class="${cls} surge"><a class="amplia" href="${foto(p, n)}" data-k="${k}" aria-label="Ampliar: ${leg || p.nome}">` +
+      `<img src="${foto(p, n)}" alt="${leg || p.nome + ', imagem ' + n}" loading="lazy"></a>` +
+      (leg ? `<figcaption><span class="n">${dois(n)}</span>${leg}</figcaption>` : '') + `</figure>`;
+  };
+  document.getElementById('capitulos').innerHTML = caps.map((c, k) => {
+    const resto = [...c.f]; let fotos = '';
+    for (const tipo of (c.l || 'A').split(/\s+/)) {
+      const lote = resto.splice(0, quantas[tipo] || 1);
+      lote.forEach((n, j) => fotos += fig(n, `f-${tipo}${quantas[tipo] > 1 ? ' f-' + tipo + (j + 1) : ''}`));
     }
-  } else {
-    const ritmo = ['cheia', 'par', 'rec'];
-    while (resto.length) {
-      const vez = ritmo[k++ % ritmo.length];
-      if (vez === 'cheia') html += fig(resto.shift(), 'cheia');
-      else if (vez === 'par' && resto.length >= 2) html += fig(resto.shift(), 'par-a') + fig(resto.shift(), 'par-b');
-      else html += fig(resto.shift(), lado++ % 2 ? 'rec-dir' : 'rec-esq');
-    }
-  }
-  document.getElementById('galeria').innerHTML = html;
+    resto.forEach(n => fotos += fig(n, 'f-A'));
+    return `<section class="cap" id="cap-${k + 1}">
+      <header class="cap-topo surge"><div><span class="cap-n">${dois(k + 1)}</span><h2>${c.t}</h2></div><p class="cap-nota">${c.nota || ''}</p></header>
+      <div class="cap-fotos${p.vertical ? ' em-pe' : ''}">${fotos}</div></section>`;
+  }).join('');
 
+  /* visor: as fotos em tela cheia, com setas, teclado e deslizar no celular */
+  const visor = document.getElementById('visor'), vImg = document.getElementById('visor-img');
+  let atual = 0, origem = null;
+  const mostra = k => {
+    atual = (k + ordem.length) % ordem.length;
+    const n = ordem[atual];
+    vImg.src = foto(p, n); vImg.alt = (p.leg || {})[n] || p.nome;
+    document.getElementById('visor-n').textContent = `${dois(atual + 1)} / ${dois(ordem.length)}`;
+    document.getElementById('visor-leg').textContent = (p.leg || {})[n] || '';
+    [atual - 1, atual + 1].forEach(v => { const im = new Image(); im.src = foto(p, ordem[(v + ordem.length) % ordem.length]); });
+  };
+  const abreVisor = k => {
+    origem = document.activeElement; mostra(k);
+    visor.classList.add('aberto'); visor.setAttribute('aria-hidden', 'false'); document.body.classList.add('menu-aberto');
+    document.getElementById('visor-fecha').focus();
+  };
+  const fechaVisor = () => {
+    visor.classList.remove('aberto'); visor.setAttribute('aria-hidden', 'true'); document.body.classList.remove('menu-aberto');
+    if (origem) origem.focus({ preventScroll: true });
+  };
+  document.getElementById('capitulos').addEventListener('click', e => {
+    const a = e.target.closest('a.amplia'); if (!a) return;
+    e.preventDefault(); abreVisor(+a.dataset.k);
+  });
+  document.getElementById('visor-fecha').addEventListener('click', fechaVisor);
+  document.getElementById('visor-ant').addEventListener('click', () => mostra(atual - 1));
+  document.getElementById('visor-prox').addEventListener('click', () => mostra(atual + 1));
+  document.getElementById('visor-palco').addEventListener('click', e => { if (e.target !== vImg) fechaVisor(); });
+  document.addEventListener('keydown', e => {
+    if (!visor.classList.contains('aberto')) return;
+    if (e.key === 'Escape') fechaVisor();
+    else if (e.key === 'ArrowLeft') mostra(atual - 1);
+    else if (e.key === 'ArrowRight') mostra(atual + 1);
+  });
+  let toqueX = null;
+  visor.addEventListener('touchstart', e => { toqueX = e.touches[0].clientX; }, { passive: true });
+  visor.addEventListener('touchend', e => {
+    if (toqueX === null) return;
+    const dx = e.changedTouches[0].clientX - toqueX; toqueX = null;
+    if (Math.abs(dx) > 50) mostra(atual + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  /* convite e próximo projeto */
+  const recado = `Olá, Renata! Vi o projeto ${p.nome} no seu site e gostaria de conversar sobre um projeto.`;
+  document.getElementById('convite-botao').href = `https://wa.me/${WHATS}?text=${encodeURIComponent(recado)}`;
   const q = PROJETOS[(i + 1) % PROJETOS.length];
   document.getElementById('proximo').innerHTML = `
     <li class="faixa"><a href="${linkProjeto(q)}">
@@ -116,7 +187,7 @@
 
   topoFixo(document.getElementById('capa'));
   menuCelular();
-  botaoWhats(`Olá, Renata! Vi o projeto ${p.nome} no seu site e gostaria de conversar sobre um projeto.`, document.getElementById('capa'));
+  botaoWhats(recado, document.getElementById('capa'));
   surgir();
   faixasVivas();
 </script>
