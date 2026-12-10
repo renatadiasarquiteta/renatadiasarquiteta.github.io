@@ -110,11 +110,16 @@ a{color:inherit;text-decoration:none}
 .contato .chamada{grid-column:1 / 9;font-weight:300;color:var(--tinta);font-size:clamp(36px,5vw,72px);line-height:1.08;letter-spacing:-.01em}
 .contato .chamada a{border-bottom:1px solid var(--fio);transition:border-color .3s}
 .contato .chamada a:hover{border-color:var(--tinta)}
-.contato dl{grid-column:10 / 13;align-self:end}
-.contato dt{margin-top:22px}
-.contato dd{color:var(--tinta)}
-.contato dd a{border-bottom:1px solid transparent;transition:border-color .3s}
-.contato dd a:hover{border-color:var(--tinta)}
+/* abaixo do "Fale comigo": contatos, endereço e avaliações, em tom discreto */
+.contato-info{grid-column:1 / 13;display:grid;grid-template-columns:repeat(4,1fr);gap:28px 24px;margin-top:clamp(56px,9vh,96px);padding-top:26px;border-top:1px solid var(--fio);font-size:14px;line-height:1.65}
+.contato-info .rotulo{display:block;margin-bottom:10px;font-size:10px}
+.contato-info p{color:var(--tinta)}
+.contato-info a{color:var(--tinta);border-bottom:1px solid transparent;transition:border-color .3s}
+.contato-info a:hover{border-color:var(--tinta)}
+.contato-info .discreto{display:inline-block;margin-top:8px;font-size:12px;color:var(--suave);border-color:var(--fio)}
+.contato-info .discreto:hover{color:var(--tinta);border-color:var(--tinta)}
+.nota-linha{display:flex;align-items:center;gap:10px}
+.estrelas svg{display:block;width:68px;height:12px;fill:var(--tinta)}
 
 footer{display:flex;justify-content:space-between;padding:26px var(--margem);border-top:1px solid var(--fio);font-size:12px;color:var(--suave)}
 .link-cookies{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;border-bottom:1px solid transparent;transition:border-color .3s,color .3s}
@@ -314,7 +319,7 @@ section{scroll-margin-top:56px}
   .contato{padding:76px var(--margem) 84px}
   .contato .rotulo{margin-bottom:18px}
   .contato .chamada{font-size:34px}
-  .contato dl{margin-top:40px}
+  .contato-info{grid-template-columns:1fr 1fr;gap:26px 20px;margin-top:44px}
 
   /* página de projeto: imagens de ponta a ponta, uma embaixo da outra */
   .apresenta,.apresenta-corpo,.cap-topo,.convite{display:block}

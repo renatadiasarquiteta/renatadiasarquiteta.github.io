@@ -56,10 +56,12 @@ document.addEventListener('click', e => {
   const a = e.target.closest('a[href]'); if (!a) return;
   const href = a.href;
   const lugar = a.closest('.whats') ? 'botao_flutuante' : a.closest('.menu-cel') ? 'menu' : a.closest('.insta') ? 'secao_instagram'
-    : a.closest('#contato') ? 'contato' : a.closest('.sobre') ? 'sobre' : a.closest('.convite') ? 'convite_projeto' : 'outro';
+    : a.closest('#contato') ? 'contato' : a.closest('.sobre') ? 'sobre' : a.closest('.convite') ? 'convite_projeto' : a.closest('.escritorio') ? 'escritorio' : 'outro';
   if (href.includes('wa.me/')) gtag('event', 'clique_whatsapp', { local: lugar, pagina: location.pathname + location.search });
   else if (href.includes('instagram.com')) gtag('event', 'clique_instagram', { local: lugar, pagina: location.pathname + location.search });
   else if (href.includes('gbcbrasil.org.br')) gtag('event', 'clique_gbc', { local: lugar });
+  else if (href.includes('maps.google.com/?cid=')) gtag('event', 'clique_avaliacoes', { local: lugar });
+  else if (href.includes('google.com/maps/dir')) gtag('event', 'clique_rota', { local: lugar });
 });
 
 document.addEventListener('DOMContentLoaded', () => {
